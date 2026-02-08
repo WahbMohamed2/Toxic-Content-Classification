@@ -1,0 +1,23 @@
+# ML Models
+blip_model/
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# Data
+toxicity_records.csv
+uploaded_images/*
+!uploaded_images/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.env
+
+# Testing
+test_*.py
+diagnostic.py
+api-test.html
+testcsv.py

@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: toxicity-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/toxicity_records.csv:/app/toxicity_records.csv
+      - ./backend/uploaded_images:/app/uploaded_images
+    environment:
+      - PYTHONUNBUFFERED=1
+    networks:
+      - toxicity-network
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend/text-image-sense
+      dockerfile: Dockerfile
+    container_name: toxicity-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - toxicity-network
+    restart: unless-stopped
+
+networks:
+  toxicity-network:
+    driver: bridge
+
+volumes:
+  toxicity-data:
